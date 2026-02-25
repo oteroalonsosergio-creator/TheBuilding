@@ -1,0 +1,120 @@
+Cerramos sesión hoy y dejamos todo listo para que mañana puedas “reanudar” como entrenamiento sin tener que pensar en nada técnico.
+
+Te propongo este **procedimiento de cierre/apertura**:
+
+---
+
+## 1) Antes de cerrar hoy: dejar preparado `TB_STATUS.md`
+
+Como ya hemos hecho MERGE del flujo doc+checklist y QA ha dado RELEASE, solo necesitamos un `NEXT_STEP` claro para mañana.
+
+Edita manualmente `%TB_ROOT%\TB_STATUS.md` (en tu caso `D:\TB\TB_STATUS.md`) y asegúrate de tener algo así (ajusta texto si quieres, pero mantén la idea):
+
+```md
+CURRENT_PHASE: MVP - Session Save/Resume + Doc/Checklist (QA PASS, SECURITY_OK)
+NEXT_STEP: Mañana ejecutar tb_resume.ps1 y pegar la línea NEXT_STEP aquí en chatGobierno para continuar con el siguiente objetivo.
+LAST_DECISION: merge
+```
+
+No pongas secretos ni nada sensible; solo esta instrucción.
+
+---
+
+## 2) Guardar la sesión ahora (tb_save.ps1)
+
+1. Abre PowerShell.  
+2. Asegúrate de que `TB_ROOT` está definido (debería ser `D:\TB`):
+
+   ```powershell
+   $env:TB_ROOT
+   ```
+
+   Si no sale nada, define (una vez por sesión):
+
+   ```powershell
+   $env:TB_ROOT = 'D:\TB'
+   ```
+
+3. Ejecuta el guardado de sesión:
+
+   ```powershell
+   powershell -File "$env:TB_ROOT\ops\session\tb_save.ps1"
+   ```
+
+4. Comprueba que ves algo del estilo:
+
+   - `✅ Pack creado: D:\TB\ops\session\packs\pack_...`
+   - `✅ Manifest: ...\manifest.txt`
+   - `✅ Audit: ...\audit.log`
+   - `NEXT_STEP detectado: ...`
+
+Con esto, la sesión de hoy queda “congelada” en un `pack_*` y registrada en `audit.log`.
+
+---
+
+## 3) Mañana: prueba de entrenamiento para reabrir la sesión
+
+### Paso 1 — Recuperar el `NEXT_STEP` (tb_resume.ps1)
+
+1. Abre PowerShell.  
+2. Si hace falta, vuelve a definir `TB_ROOT`:
+
+   ```powershell
+   $env:TB_ROOT = 'D:\TB'
+   ```
+
+3. Ejecuta el resume:
+
+   ```powershell
+   powershell -File "$env:TB_ROOT\ops\session\tb_resume.ps1"
+   ```
+
+4. Deberías ver en pantalla algo como:
+
+   - `📦 Último pack: D:\TB\ops\session\packs\pack_...`
+   - `NEXT_STEP: (copiado al portapapeles)`
+   - La línea `NEXT_STEP: ...` en color.
+
+5. Entrenamiento:  
+   - Ve a este chat (`chatGobierno`) y **pega exactamente la línea que te ha mostrado tb_resume.ps1** como primer mensaje del día.  
+   - Ese será tu “enganche” para continuar sin perder el hilo.
+
+### Paso 2 — Comprobar que la doc/checklist siguen ahí (opcional pero buen entrenamiento)
+
+En PowerShell:
+
+```powershell
+Test-Path "$env:TB_ROOT\ops\session\docs\Session_Save_Resume_DOC.md"
+Test-Path "$env:TB_ROOT\ops\session\docs\Session_Save_Resume_CHECKLIST.md"
+```
+
+Deberían salir `True` las dos.
+
+Si quieres rizar el rizo:
+
+```powershell
+powershell -File "$env:TB_ROOT\ops\session\tb_doc_session.ps1"
+```
+
+- Debe terminar con exit code 0.
+- Y los ficheros `.md` se mantienen consistentes (sin secretos).
+
+---
+
+## 4) Qué me tienes que mandar mañana para entrenar el flujo
+
+Mañana, tras ejecutar `tb_resume.ps1`, haz solo esto:
+
+1. Copia la línea `NEXT_STEP: ...` que haya mostrado.  
+2. Pégala aquí como mensaje inicial del día.  
+3. Añade, si quieres, una frase con tu nueva intención (ej.: “quiero que el siguiente objetivo sea X”).
+
+Yo interpretaré ese `NEXT_STEP` y a partir de ahí montaré el nuevo mini‑roadmap + handoffs.
+
+---
+
+Fase/paso actual.  
+- Cierre de jornada: QA RELEASE para doc+checklist; falta solo que ejecutes `tb_save.ps1` tras actualizar `TB_STATUS.md` con un NEXT_STEP claro para mañana.
+
+Siguiente paso pendiente (acción concreta y nominal).  
+- Tú: actualizar `TB_STATUS.md` con el `NEXT_STEP` propuesto y ejecutar `tb_save.ps1` para dejar la sesión guardada; mañana, ejecutar `tb_resume.ps1` y pegar aquí la línea `NEXT_STEP:` como arranque del día.

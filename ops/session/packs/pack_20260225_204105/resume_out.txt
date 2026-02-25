@@ -1,0 +1,1 @@
+﻿NEXT_STEP: Mañana ejecutar tb_resume.ps1 y pegar la línea NEXT_STEP aquí en chatGobierno para continuar con el siguiente objetivo.

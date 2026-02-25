@@ -1,0 +1,17 @@
+token=
+password=
+secret=
+api_key=
+private_key
+ssh-rsa
+# JWT Pattern
+eyJ[A-Za-z0-9-_=]+\.eyJ[A-Za-z0-9-_=]+\.?[A-Za-z0-9-_.+/=]*
+# Authorization/Bearer
+Authorization:
+Bearer\s+
+# Private IP Regex (Commonly restricted)
+(^127\.)|(^192\.168\.)|(^10\.)|(^172\.(1[6-9]|2[0-9]|3[0-1])\.)
+# Credential markers
+"key":
+"token":
+"password":

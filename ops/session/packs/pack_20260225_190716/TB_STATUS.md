@@ -1,0 +1,3 @@
+﻿CURRENT_PHASE: MVP - Session Save/Resume (QA PASS, SECURITY_OK)
+NEXT_STEP: Sprint 1 - Definición de Lógica de Negocio (Ref: QA_ADDENDUM_AC_MAPPING.md)
+LAST_DECISION: MERGE COMPLETED
